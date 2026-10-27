@@ -10,20 +10,39 @@ axiom count : Type
 -- Sorts: Verbal
 axiom telic : Type
 axiom atelic : Type
+-- Extra sort for non-nominal, non-verbal (e.g., PP)
+axiom extra : Type
 
 -- material constitution relation
 axiom mat_cons : mass -> count -> Prop
+-- package relation
+axiom pack_cons : count -> mass -> Prop
 
-namespace strategyC
+/-### Lexicon
+(will be added to later):-/
 
-inductive entity : Type where
-  | mass : entity
-  | count : entity
+-- 'you have apple on your shirt'
+axiom apple : count -> Prop
+axiom on_shirt : mass -> Prop
 
-inductive event : Type where
-  | telic : event
-  | atelic : event
+-- 'I have a beer'
+axiom i_have_c : count -> Prop
+axiom beer : mass -> Prop
+def art : (count -> Prop) -> (count -> Prop) -> Prop :=
+  fun(p₁ : count -> Prop) => fun (p₂ : count -> Prop)
+  => ∃x:count, (p₁ x) ∧ (p₂ x)
 
-axiom mat_cons : (α : entity) -> (β : entity) -> (α = entity.mass) -> (β = entity.count) -> Prop
+/- four coercion operators:
+- count -> mass ('massify')
+- mass -> count ('package')
+- telic -> atelic ('iterate')
+- atelic -> telic ('telicize')
+-/
 
-end strategyC
+def massify : (count -> Prop) -> (mass -> Prop) :=
+  fun (p₁ : count -> Prop) => fun(u : mass) => ∃x, (mat_cons u x) ∧ (p₁ x)
+
+instance : Coe (count -> Prop) (mass -> Prop) := ⟨massify⟩
+
+def package : (mass -> Prop) -> (count -> Prop) :=
+  fun (p₁ : mass -> Prop) => fun(x : count) => ∃u, (pack_cons x u) ∧ (p₁ u)
