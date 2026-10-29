@@ -15,10 +15,11 @@ axiom extra : Type
 
 -- material constitution relation
 axiom mat_cons : mass -> count -> Prop
--- package relation
+
+-- package relation - coerced count noun is portion, not container
 axiom pack_cons : count -> mass -> Prop
 
-/-### Lexicon
+/-### LEXICON
 (will be added to later):-/
 
 -- 'you have apple on your shirt'
@@ -32,17 +33,29 @@ def art : (count -> Prop) -> (count -> Prop) -> Prop :=
   fun(p₁ : count -> Prop) => fun (p₂ : count -> Prop)
   => ∃x:count, (p₁ x) ∧ (p₂ x)
 
-/- four coercion operators:
+/- ## OPERATORS
+
+four coercion operators:
 - count -> mass ('massify')
 - mass -> count ('package')
 - telic -> atelic ('iterate')
 - atelic -> telic ('telicize')
 -/
 
+-- `massify`
 def massify : (count -> Prop) -> (mass -> Prop) :=
   fun (p₁ : count -> Prop) => fun(u : mass) => ∃x, (mat_cons u x) ∧ (p₁ x)
 
 instance : Coe (count -> Prop) (mass -> Prop) := ⟨massify⟩
 
+-- `package`
 def package : (mass -> Prop) -> (count -> Prop) :=
   fun (p₁ : mass -> Prop) => fun(x : count) => ∃u, (pack_cons x u) ∧ (p₁ u)
+
+instance : Coe (mass -> Prop) (count -> Prop) := ⟨package⟩
+
+-- `iterate`
+def iterate : (telic -> Prop) -> (atelic -> Prop) := sorry
+
+-- `telicize`
+def telicize : (atelic -> Prop) -> (telic -> Prop) := sorry
