@@ -1,6 +1,24 @@
-{"id": "n01", "sentence": "I have a beer.", "gold": "art (package beer) i_have_c", "swap": [["beer", "beer"]], "hypothesis": "I have some beer.", "entails": true, "author": "claude-example"}
-{"id": "n02", "sentence": "You have apple on your shirt.", "words": {"some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m (massify apple) on_shirt", "swap": [["apple", "apple"]], "hypothesis": "There is a whole apple on your shirt.", "entails": false, "author": "claude-example"}
-{"id": "n03", "sentence": "I have an apple.", "gold": "art apple i_have_c", "control": true, "swap": [["apple", "apple"]], "author": "claude-example"}
-{"id": "n04", "sentence": "There is beer on your shirt.", "words": {"some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m beer on_shirt", "control": true, "swap": [["beer", "beer"]], "author": "claude-example"}
-{"id": "n05", "sentence": "I have a wine.", "words": {"wine": "mass -> Prop"}, "gold": "art (package wine) i_have_c", "swap": [["wine", "wine"]], "hypothesis": "I have some wine.", "entails": true, "author": "claude-example"}
-{"id": "n06", "sentence": "There is pear on your shirt.", "words": {"pear": "count -> Prop", "some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m (massify pear) on_shirt", "swap": [["pear", "pear"]], "hypothesis": "There is a pear on your shirt.", "entails": false, "author": "claude-example"}
+{"id": "e01", "sentence": "I have a beer.", "gold": "art (package beer) i_have_c",  "swap": [["beer", "beer"]], "author": "DM"}
+{"id": "e02", "sentence": "There is some apple on the shirt", "gold": "some_m (massify apple) on_shirt", "swap": [["apple", "apple"]], "author": "DM"}
+{"id": "e03", "sentence": "I have an apple", "gold": "art apple i_have_c", "control": true, "swap": [["apple", "apple"]], "author": "DM"}
+{"id": "e04", "sentence": "There is some beer on the shirt", "gold": "some_m beer on_shirt", "control": true, "swap": [["beer", "beer"]], "author": "DM"}
+{"id": "e05", "sentence": "I have a wine", "words": {"wine": "mass -> Prop"}, "gold": "art (package wine) i_have_c", "swap": [["wine", "wine"]], "author": "DM"}
+{"id": "e06", "sentence": "There is some oil on the shirt", "words": {"oil": "mass -> Prop"}, "gold": "some_m oil on_shirt", "control": true, "swap": [["oil", "oil"]], "author": "DM"}
+{"id": "e07", "sentence": "I have a box", "words": {"box": "count -> Prop"}, "gold": "art box i_have_c", "control": true, "swap": [["box", "box"]], "author": "DM"}
+{"id": "e08", "sentence": "There is some sand in the cup", "words": {"sand": "mass -> Prop", "in_cup" : "mass -> Prop"}, "gold": "some_m sand in_cup",  "control": true, "swap": [["in_cup", "in_cup"]], "author": "DM"}
+{"id": "e09", "sentence": "There is some apple in the cup", "words": {"in_cup": "mass -> Prop"}, "gold": "some_m (massify apple) in_cup", "swap": [["apple", "apple"]], "author": "DM"}
+{"id": "e10", "sentence": "I threw a water", "words": {"I_throw": "count -> Prop", "water" : "mass -> Prop"}, "gold": "art (package water) I_throw", "swap": [["I_throw", "threw"]], "author": "DM"}
+{"id": "e11", "sentence": "I kicked an apple", "words": {"I_kick": "count -> Prop"}, "gold": "art apple I_kick", "control": true, "swap": [["I_kick", "kicked"]],  "author": "DM"}
+{"id": "e12", "sentence": "It flashed for an hour", "gold": "(iterate flash) for_an_hour",  "swap": [["flash", "flashed"]], "author": "DM"}
+{"id": "e13", "sentence": "It flashed in an hour", "gold": "flash in_an_hour", "control": true, "swap": [["flash", "flashed"]], "author": "DM"}
+{"id": "e14", "sentence": "I ran in an hour", "gold": "(telecize ran) in_an_hour", "swap": [["ran", "ran"]], "author": "DM"}
+{"id": "e15", "sentence": "I ran for an hour", "gold": "ran for_an_hour", "control": true, "swap": [["ran", "ran"]], "author": "DM"}
+{"id": "e16", "sentence": "I coughed for an hour",  "words": {"cough": "telic -> Prop"}, "gold": "(iterate cough) for_an_hour", "swap": [["cough", "coughed"]], "author": "DM"}
+{"id": "e17", "sentence": "He built the house in an hour",  "words": {"build_house": "telic -> Prop"}, "gold": "build_house in_an_hour",  "control": true, "swap": [["build_house", "built the house"]], "author": "DM"}
+{"id": "e18", "sentence": "He skated for an hour",  "words": {"skate": "atelic -> Prop"}, "gold": "skate for_an_hour", "control": true, "swap": [["skate", "skated"]], "author": "DM"}
+{"id": "e19", "sentence": "He swam in an hour",  "words": {"swim": "atelic -> Prop"}, "gold": "(telicize swim) in_an_hour", "swap": [["swim", "swam"]], "author": "DM"}
+{"id": "e20", "sentence": "He jumped for an hour",  "words": {"jump": "telic -> Prop"}, "gold": "(iterate jump) for_an_hour", "swap": [["jump", "jumped"]], "author": "DM"}
+{"id": "e21", "sentence": "I finished the paper in an hour",  "words": {"finish_paper": "telic -> Prop"}, "gold": "finish_paper in_an_hour",  "control": true, "swap": [["finish_paper", "finished the paper"]], "author": "DM"}
+{"id": "e22", "sentence": "There is some cow on the windshield",  "words": {"cow": "count -> Prop", "on_windshield" : "mass -> Prop"}, "gold": "some_m (massify cow) on_windshield",  "swap": [["cow", "cow"]], "author": "DM"}
+{"id": "e24", "sentence": "There is some beef in the salad",  "words": {"beef": "mass -> Prop", "in_salad" : "mass -> Prop"}, "gold": "some_m beef in_salad", "control": true, "swap": [["beef", "beef"], ["in_salad", "in_salad"]], "author": "DM"}
+{"id": "e25", "sentence": "There is some deer on the windshield",  "words": {"deer": "mass -> Prop", "on_windshield" : "mass -> Prop"}, "gold": "some_m (massify deer) on_windshield", "swap": [["deer", "deer"], ["on_windshield", "on_windshield"]], "author": "DM"}
