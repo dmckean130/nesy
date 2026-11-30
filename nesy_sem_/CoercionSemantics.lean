@@ -25,7 +25,8 @@ axiom tel_cons : telic -> atelic -> Prop
 /-### LEXICON
 (will be added to later):-/
 
--- 'you have apple on your shirt'
+-- 'you have some apple on your shirt'
+axiom some_m : (mass -> Prop) -> (mass -> Prop) -> Prop -- en: "some"
 axiom apple : count -> Prop -- en: "apple"
 axiom on_shirt : mass -> Prop -- en: "on your shirt"
 
