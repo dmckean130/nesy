@@ -26,7 +26,7 @@ SHIFT_NAMES = ("massify", "package", "iterate", "telicize")
 MODULE = "CoercionSemantics"
 FRAGMENT = Path("nesy_sem_") / f"{MODULE}.lean"
 # Helper relations the model shouldn't use directly.
-EXCLUDE = ("mat_cons", "pack_cons")
+EXCLUDE = ("mat_cons", "pack_cons", "iter_cons", "tel_cons")
 
 IDENT = r"[A-Za-z_][A-Za-z0-9_']*"
 LEAN_KEYWORDS = {
