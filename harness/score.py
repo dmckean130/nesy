@@ -47,10 +47,14 @@ def main():
                    f"{pct(r['final_operator_correct'] for r in d if r['kind'] == 'nonce')} | "
                    f"{pct(r['final_operator_correct'] for r in ctrl)} |")
 
-    out.append("\n## Entailment baseline (model judges directly)\n")
-    out.append("| Model | Accuracy | Familiar | Made-up | Unparseable answers |")
-    out.append("|---|---|---|---|---|")
-    for n in names:
+    if not any(r["task"] == "entail" for n in names for r in runs[n]):
+        names_e = []
+    else:
+        names_e = names
+        out.append("\n## Entailment (model judges directly; not in the plan)\n")
+        out.append("| Model | Accuracy | Familiar | Made-up | Unparseable answers |")
+        out.append("|---|---|---|---|---|")
+    for n in names_e:
         e = [r for r in runs[n] if r["task"] == "entail"]
         out.append(f"| {n} | {pct(r['correct'] for r in e)} | "
                    f"{pct(r['correct'] for r in e if r['kind'] == 'familiar')} | "

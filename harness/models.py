@@ -87,8 +87,8 @@ class HFModel:
                                       max_new_tokens=self.settings["max_new_tokens"],
                                       pad_token_id=self.tok.eos_token_id)
         answer = self.tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-        if not self.chat:  # base model keeps going with new '### Input' blocks; cut there
-            answer = re.split(r"\n\s*###", answer)[0]
+        if not self.chat:  # base model keeps going; cut at the next block or the first blank line
+            answer = re.split(r"\n\s*###|\n\s*\n", answer.lstrip("\n"))[0]
         return answer.strip()
 
 

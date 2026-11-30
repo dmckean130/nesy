@@ -17,7 +17,8 @@ Checks LLM-generated derivations against the coercion fragment (`nesy_sem_/Coerc
 | `gold` | gold term, with every shift written explicitly |
 | `swap` | (optional) `[["lexeme", "surface form"]]` to make a made-up-word version, e.g. `[["flash", "flashed"]]` |
 | `control` | `true` for no-shift controls |
-| `hypothesis`, `entails` | (optional) for the entailment baseline |
+| `hypothesis`, `entails` | (optional) kept for later symbolic entailment checking |
+| `author` | who wrote the item; the starter items marked `claude-example` were written by Claude and must be replaced or disclosed |
 
 Then `python harness/make_items.py` builds `items/items.jsonl` and checks that every gold term elaborates.
 
@@ -31,5 +32,7 @@ python harness/run.py --model qwen-1.5b-instruct
 python harness/run.py --model qwen-1.5b-base
 python harness/score.py                                # tables -> results/summary.md
 ```
+
+The LLM entailment judgment is off by default (dropped per midpoint feedback); `--entail` turns it on.
 
 Each run logs every prompt, raw answer and Lean result to `results/<model>.jsonl` (with model ID, temperature 0, reasoning effort and date). Re-running skips finished items; delete the file to start over. Attempt 1 of each item is the first-try condition; the final attempt (up to 3 repair rounds) is the repair condition.

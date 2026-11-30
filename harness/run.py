@@ -4,8 +4,8 @@
     python harness/run.py --model qwen-1.5b-instruct --limit 3     # quick test
 
 For each item: derivation with up to --rounds repair rounds (attempt 1 alone is the
-'first try' condition, so both conditions come from one run), then the entailment
-baseline if the item has a hypothesis. Every prompt, answer and Lean result is logged
+'first try' condition, so both conditions come from one run). The LLM entailment
+judgment is off by default (dropped per Maria's feedback); --entail turns it on. Every prompt, answer and Lean result is logged
 to results/<model>.jsonl. Re-running skips items already in that file.
 """
 from __future__ import annotations
@@ -47,7 +47,8 @@ def main():
     ap.add_argument("--rounds", type=int, default=3, help="repair rounds after the first try")
     ap.add_argument("--reasoning-effort", default="low", choices=["low", "medium", "high"])
     ap.add_argument("--limit", type=int, default=None, help="only the first N items (testing)")
-    ap.add_argument("--no-entail", action="store_true", help="skip the entailment baseline")
+    ap.add_argument("--entail", action="store_true",
+                    help="also ask the model to judge entailment (dropped from the plan; off by default)")
     args = ap.parse_args()
 
     items = read_jsonl(Path(args.items))[: args.limit]
@@ -73,7 +74,7 @@ def main():
                 status = "ok" if rec["final_ok"] else rec["attempts"][-1]["category"]
                 print(f"[{n}/{len(items)}] {item['id']}: {status} after {len(rec['attempts'])} "
                       f"attempt(s); {rec['final_elaborated'] or rec['attempts'][-1]['term']}")
-            if not args.no_entail and item.get("hypothesis") and ("entail", item["id"]) not in done:
+            if args.entail and item.get("hypothesis") and ("entail", item["id"]) not in done:
                 msgs = prompts.entail_messages(item)
                 raw = model.generate(msgs)
                 pred = parse_yes_no(raw)
