@@ -43,10 +43,15 @@ LEAN_KEYWORDS = {
 class Lexicon:
     words: dict  # name -> type as written in the fragment
     sorts: set
+    glosses: dict = field(default_factory=dict)  # name -> English gloss, from '-- en: ...'
 
     def describe(self) -> str:
         lines = ["Sorts: " + ", ".join(sorted(self.sorts))]
-        lines += [f"{w} : {t}" for w, t in self.words.items() if w not in self.sorts]
+        for w, t in self.words.items():
+            if w in self.sorts:
+                continue
+            g = self.glosses.get(w)
+            lines.append(f"{w} : {t}" + (f"    -- {g}" if g else ""))
         return "\n".join(lines)
 
 
@@ -56,12 +61,15 @@ _DECL = re.compile(rf"^\s*(?:noncomputable\s+)?(?:axiom|def|opaque|abbrev)\s+({I
 def load_lexicon(project_dir: str | Path, exclude=EXCLUDE) -> Lexicon:
     text = (Path(project_dir) / FRAGMENT).read_text(encoding="utf-8")
     text = re.sub(r"/-.*?-/", "", text, flags=re.S)
-    words, sorts = {}, set()
+    words, sorts, glosses = {}, set(), {}
     for line in text.splitlines():
+        gloss = re.search(r"--\s*en:\s*(.+?)\s*$", line)
         line = line.split("--", 1)[0]
         m = _DECL.match(line)
         if not m:
             continue
+        if gloss:
+            glosses[m[1]] = gloss[1]
         rest = m[2].split(":=", 1)[0].strip()
         typ = rest[1:].strip() if rest.startswith(":") else ""
         words[m[1]] = typ
@@ -69,7 +77,7 @@ def load_lexicon(project_dir: str | Path, exclude=EXCLUDE) -> Lexicon:
             sorts.add(m[1])
     for name in exclude:
         words.pop(name, None)
-    return Lexicon(words, sorts)
+    return Lexicon(words, sorts, glosses)
 
 
 def shifts_in(term: str | None) -> list:
@@ -129,10 +137,31 @@ class Result:
     term: str | None = None        # what the model wrote
     elaborated: str | None = None  # what Lean made of it (coercions filled in)
     lean_source: str | None = None
+    lean_message: str | None = None  # Lean's full error, always logged, sent only in 'full' mode
+
+
+# Feedback sent to the model in the default 'category' mode. Lean's own message is NOT sent,
+# because its coercions rewrite the model's term (e.g. massify beer -> massify (package beer))
+# and that would leak shifts the model didn't write.
+CATEGORY_FEEDBACK = {
+    "type_error": "Lean rejected the term: type error. Some word is applied to an argument of the wrong type.",
+    "lean_syntax": "Lean rejected the term: syntax error. Lean couldn't parse it.",
+    "timeout": "Lean rejected the term: it took too long to check.",
+}
 
 
 def check(answer: str, item: dict, lexicon: Lexicon, project_dir: str | Path,
-          timeout: float = 60) -> Result:
+          timeout: float = 60, feedback: str = "category") -> Result:
+    """feedback: 'category' (default) sends only the failure type for Lean failures;
+    'full' sends Lean's error message."""
+    res = _check(answer, item, lexicon, project_dir, timeout)
+    if not res.ok and res.lean_message is not None and feedback == "category":
+        res.feedback = CATEGORY_FEEDBACK[res.category]
+    return res
+
+
+def _check(answer: str, item: dict, lexicon: Lexicon, project_dir: str | Path,
+           timeout: float = 60) -> Result:
     term, err = extract_term(answer)
     if err:
         return Result(False, "format", err)
@@ -175,7 +204,8 @@ def run_lean(term: str, item: dict, project_dir: str | Path, timeout: float = 60
         proc = subprocess.run(["lake", "env", "lean", "--json", path.name], cwd=project_dir,
                               capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        return Result(False, "timeout", "Lean took too long to check this term.", term, None, source)
+        return Result(False, "timeout", "Lean took too long to check this term.", term, None, source,
+                      lean_message="timeout")
     except FileNotFoundError:
         raise RuntimeError("`lake` isn't on PATH. Install Lean with elan (it puts lake on PATH).")
     finally:
@@ -202,7 +232,7 @@ def run_lean(term: str, item: dict, project_dir: str | Path, timeout: float = 60
         text = "\n\n".join(m["data"] for m in errors)
         cat = "lean_syntax" if any(("unexpected" in m["data"] or m["data"].startswith("expected"))
                                    for m in errors) else "type_error"
-        return Result(False, cat, text, term, None, source)
+        return Result(False, cat, text, term, None, source, lean_message=text)
 
     info = [m for m in msgs if m.get("severity") == "information" and m["pos"]["line"] == check_line]
     elaborated = None
