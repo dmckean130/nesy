@@ -26,23 +26,23 @@ axiom tel_cons : telic -> atelic -> Prop
 (will be added to later):-/
 
 -- 'you have apple on your shirt'
-axiom apple : count -> Prop
-axiom on_shirt : mass -> Prop
+axiom apple : count -> Prop -- en: "apple"
+axiom on_shirt : mass -> Prop -- en: "on your shirt"
 
 -- 'I have a beer'
-axiom i_have_c : count -> Prop
-axiom beer : mass -> Prop
-def art : (count -> Prop) -> (count -> Prop) -> Prop :=
+axiom i_have_c : count -> Prop -- en: "I have ___"
+axiom beer : mass -> Prop -- en: "beer"
+def art : (count -> Prop) -> (count -> Prop) -> Prop := -- en: "a/an"
   fun(p₁ : count -> Prop) => fun (p₂ : count -> Prop)
   => ∃x:count, (p₁ x) ∧ (p₂ x)
 
 -- 'it flashed for an hour'
-axiom flash : telic -> Prop
-axiom for_an_hour : (atelic -> Prop) -> Prop
+axiom flash : telic -> Prop -- en: "flash"
+axiom for_an_hour : (atelic -> Prop) -> Prop -- en: "for an hour"
 
 -- 'I ran in an hour'
-axiom run : atelic -> Prop
-axiom in_an_hour : (telic -> Prop) -> Prop
+axiom run : atelic -> Prop -- en: "run"
+axiom in_an_hour : (telic -> Prop) -> Prop -- en: "in an hour"
 
 /- ## OPERATORS
 
