@@ -1,0 +1,2 @@
+{"id": "fs1", "sentence": "I have a pencil.", "words": {"pencil": "count -> Prop"}, "gold": "art pencil i_have_c"}
+{"id": "fs2", "sentence": "There is egg on your shirt.", "words": {"egg": "count -> Prop", "some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m (massify egg) on_shirt"}

@@ -1,0 +1,6 @@
+{"id": "n01", "sentence": "I have a beer.", "gold": "art (package beer) i_have_c", "swap": [["beer", "beer"]], "hypothesis": "I have some beer.", "entails": true}
+{"id": "n02", "sentence": "You have apple on your shirt.", "words": {"some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m (massify apple) on_shirt", "swap": [["apple", "apple"]], "hypothesis": "There is a whole apple on your shirt.", "entails": false}
+{"id": "n03", "sentence": "I have an apple.", "gold": "art apple i_have_c", "control": true, "swap": [["apple", "apple"]]}
+{"id": "n04", "sentence": "There is beer on your shirt.", "words": {"some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m beer on_shirt", "control": true, "swap": [["beer", "beer"]]}
+{"id": "n05", "sentence": "I have a wine.", "words": {"wine": "mass -> Prop"}, "gold": "art (package wine) i_have_c", "swap": [["wine", "wine"]], "hypothesis": "I have some wine.", "entails": true}
+{"id": "n06", "sentence": "There is pear on your shirt.", "words": {"pear": "count -> Prop", "some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m (massify pear) on_shirt", "swap": [["pear", "pear"]], "hypothesis": "There is a pear on your shirt.", "entails": false}

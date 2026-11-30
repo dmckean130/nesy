@@ -1,2 +1,6 @@
 .venv
 .env
+.lake/
+_check_*.lean
+__pycache__/
+.DS_Store
