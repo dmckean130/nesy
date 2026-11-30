@@ -20,6 +20,8 @@ Checks LLM-generated derivations against the coercion fragment (`nesy_sem_/Coerc
 | `hypothesis`, `entails` | (optional) kept for later symbolic entailment checking |
 | `author` | who wrote the item; the starter items marked `claude-example` were written by Claude and must be replaced or disclosed |
 
+**Glosses:** end a declaration line in the fragment with `-- en: "a/an"` and the prompt's lexicon shows that gloss next to the word.
+
 Then `python harness/make_items.py` builds `items/items.jsonl` and checks that every gold term elaborates.
 
 **Run:**
@@ -32,6 +34,8 @@ python harness/run.py --model qwen-1.5b-instruct
 python harness/run.py --model qwen-1.5b-base
 python harness/score.py                                # tables -> results/summary.md
 ```
+
+**Repair feedback:** by default a Lean failure is reported to the model only as its category (type error / syntax error), because Lean's own message shows the term after coercion and would leak shifts. `--feedback full` sends Lean's full message instead (results go to `results/<model>-fullfeedback.jsonl`). Lean's message is always logged as `lean_message`.
 
 The LLM entailment judgment is off by default (dropped per midpoint feedback); `--entail` turns it on.
 

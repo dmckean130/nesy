@@ -22,7 +22,7 @@ SHIFT_NAMES = ("massify", "package", "iterate", "telicize")
 MODULE = "CoercionSemantics"
 FRAGMENT = Path("nesy_sem_") / f"{MODULE}.lean"
 # Helper relations the model shouldn't use directly.
-EXCLUDE = ("mat_cons", "pack_cons")
+EXCLUDE = ("mat_cons", "pack_cons", "iter_cons", "tel_cons")
 
 IDENT = r"[A-Za-z_][A-Za-z0-9_']*"
 LEAN_KEYWORDS = {
@@ -43,7 +43,7 @@ class Lexicon:
 
     def describe(self) -> str:
         lines = ["Sorts: " + ", ".join(sorted(self.sorts))]
-        for w, t in self.words.items()
+        for w, t in self.words.items():
             if w in self.sorts:
                 continue
             g = self.glosses.get(w)
@@ -145,7 +145,7 @@ CATEGORY_FEEDBACK = {
 def check(answer: str, item: dict, lexicon: Lexicon, project_dir: str | Path,
           timeout: float = 60, feedback: str = "category") -> Result:
         res = _check(answer, item, lexicon, project_dir, timeout)
-        if not res.ok and res.lean_message is not None and feedback == "category""
+        if not res.ok and res.lean_message is not None and feedback == "category":
             res.feedback = CATEGORY_FEEDBACK[res.category]
         return res
 
@@ -194,7 +194,8 @@ def run_lean(term: str, item: dict, project_dir: str | Path, timeout: float = 60
         proc = subprocess.run(["lake", "env", "lean", "--json", path.name], cwd=project_dir,
                               capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        return Result(False, "timeout", "Lean took too long to check this term.", term, None, source)
+        return Result(False, "timeout", "Lean took too long to check this term.", term, None, source,
+                      lean_message="timeout")
     except FileNotFoundError:
         raise RuntimeError("`lake` isn't on PATH. Install Lean with elan (it puts lake on PATH).")
     finally:
@@ -221,7 +222,7 @@ def run_lean(term: str, item: dict, project_dir: str | Path, timeout: float = 60
         text = "\n\n".join(m["data"] for m in errors)
         cat = "lean_syntax" if any(("unexpected" in m["data"] or m["data"].startswith("expected"))
                                    for m in errors) else "type_error"
-        return Result(False, cat, text, term, None, source)
+        return Result(False, cat, text, term, None, source, lean_message=text)
 
     info = [m for m in msgs if m.get("severity") == "information" and m["pos"]["line"] == check_line]
     elaborated = None

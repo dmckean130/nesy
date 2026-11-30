@@ -46,6 +46,9 @@ def main():
     ap.add_argument("--fewshot", default=str(ROOT / "items" / "fewshot.jsonl"))
     ap.add_argument("--rounds", type=int, default=3, help="repair rounds after the first try")
     ap.add_argument("--reasoning-effort", default="low", choices=["low", "medium", "high"])
+    ap.add_argument("--feedback", default="category", choices=["category", "full"],
+                    help="what the repair loop sends back on a Lean failure: the failure type only "
+                         "(default) or Lean's full error message")
     ap.add_argument("--limit", type=int, default=None, help="only the first N items (testing)")
     ap.add_argument("--entail", action="store_true",
                     help="also ask the model to judge entailment (dropped from the plan; off by default)")
@@ -56,19 +59,21 @@ def main():
     lexicon = checker.load_lexicon(ROOT)
     lex_text = lexicon.describe()
 
-    out_path = ROOT / "results" / f"{args.model}.jsonl"
+    suffix = "" if args.feedback == "category" else "-fullfeedback"
+    out_path = ROOT / "results" / f"{args.model}{suffix}.jsonl"
     out_path.parent.mkdir(exist_ok=True)
     done = {(r["task"], r["item_id"]) for r in read_jsonl(out_path)}
 
     model = models.load(args.model, reasoning_effort=args.reasoning_effort)
     meta = {"model": args.model, "model_id": model.model_id, "settings": model.settings,
-            "date": datetime.date.today().isoformat(), "max_repair_rounds": args.rounds}
+            "date": datetime.date.today().isoformat(), "max_repair_rounds": args.rounds,
+            "feedback_mode": args.feedback}
     print(f"{args.model}: {len(items)} items -> {out_path}")
 
     with out_path.open("a", encoding="utf-8") as out:
         for n, item in enumerate(items, 1):
             if ("derive", item["id"]) not in done:
-                rec = derive(item, model, lexicon, lex_text, fewshot, args.rounds)
+                rec = derive(item, model, lexicon, lex_text, fewshot, args.rounds, args.feedback)
                 out.write(json.dumps({**meta, **rec}) + "\n")
                 out.flush()
                 status = "ok" if rec["final_ok"] else rec["attempts"][-1]["category"]
@@ -86,14 +91,15 @@ def main():
                 print(f"         entail: pred={pred} gold={item['entails']}")
 
 
-def derive(item, model, lexicon, lex_text, fewshot, rounds) -> dict:
+def derive(item, model, lexicon, lex_text, fewshot, rounds, feedback="category") -> dict:
     msgs = prompts.derivation_messages(item, lex_text, fewshot)
     attempts = []
     for r in range(rounds + 1):
         raw = model.generate(msgs)
-        res = checker.check(raw, item, lexicon, ROOT)
+        res = checker.check(raw, item, lexicon, ROOT, feedback=feedback)
         attempts.append({"round": r, "messages": list(msgs), "raw": raw, "ok": res.ok,
-                         "category": res.category, "feedback": res.feedback, "term": res.term,
+                         "category": res.category, "feedback": res.feedback, "lean_message": res.lean_message,
+                         "term": res.term,
                          "elaborated": res.elaborated})
         if res.ok:
             break
