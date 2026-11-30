@@ -1,0 +1,6 @@
+name = "nesy"
+defaultTargets = ["CoercionSemantics"]
+
+[[lean_lib]]
+name = "CoercionSemantics"
+srcDir = "nesy_sem_"

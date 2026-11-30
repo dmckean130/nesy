@@ -1,0 +1,5 @@
+groq
+transformers
+torch
+accelerate
+python-dotenv
