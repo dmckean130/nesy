@@ -57,22 +57,22 @@ four coercion operators:
 def massify : (count -> Prop) -> (mass -> Prop) :=
   fun (p₁ : count -> Prop) => fun(u : mass) => ∃x, (mat_cons u x) ∧ (p₁ x)
 
-instance : Coe (count -> Prop) (mass -> Prop) := ⟨massify⟩
+--instance : Coe (count -> Prop) (mass -> Prop) := ⟨massify⟩
 
 -- `package`
 def package : (mass -> Prop) -> (count -> Prop) :=
   fun (p₁ : mass -> Prop) => fun(x : count) => ∃u, (pack_cons x u) ∧ (p₁ u)
 
-instance : Coe (mass -> Prop) (count -> Prop) := ⟨package⟩
+--instance : Coe (mass -> Prop) (count -> Prop) := ⟨package⟩
 
 -- `iterate`
 def iterate : (telic -> Prop) -> (atelic -> Prop) :=
   fun (p₁ : telic -> Prop) => fun (v : atelic) => ∃x, (iter_cons v x) ∧ (p₁ x)
 
-instance : Coe (telic -> Prop) (atelic -> Prop) := ⟨iterate⟩
+--instance : Coe (telic -> Prop) (atelic -> Prop) := ⟨iterate⟩
 
 -- `telicize`
 def telicize : (atelic -> Prop) -> (telic -> Prop) :=
   fun (p₁ : atelic -> Prop) => fun (v : telic) => ∃x, (tel_cons v x) ∧ (p₁ x)
 
-instance : Coe (atelic -> Prop) (telic -> Prop) := ⟨telicize⟩
+--instance : Coe (atelic -> Prop) (telic -> Prop) := ⟨telicize⟩
