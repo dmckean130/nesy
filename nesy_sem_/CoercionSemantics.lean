@@ -19,6 +19,9 @@ axiom mat_cons : mass -> count -> Prop
 -- package relation - coerced count noun is portion, not container
 axiom pack_cons : count -> mass -> Prop
 
+axiom iter_cons : atelic -> telic -> Prop
+axiom tel_cons : telic -> atelic -> Prop
+
 /-### LEXICON
 (will be added to later):-/
 
@@ -55,7 +58,9 @@ def package : (mass -> Prop) -> (count -> Prop) :=
 instance : Coe (mass -> Prop) (count -> Prop) := ⟨package⟩
 
 -- `iterate`
-def iterate : (telic -> Prop) -> (atelic -> Prop) := sorry
+def iterate : (telic -> Prop) -> (atelic -> Prop) :=
+  fun (p₁ : telic -> Prop) => fun (v : atelic) => ∃x, (iter_cons v x) ∧ (p₁ x)
 
 -- `telicize`
-def telicize : (atelic -> Prop) -> (telic -> Prop) := sorry
+def telicize : (atelic -> Prop) -> (telic -> Prop) :=
+  fun (p₁ : atelic -> Prop) => fun (v : telic) => ∃x, (tel_cons v x) ∧ (p₁ x)
