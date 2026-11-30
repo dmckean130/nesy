@@ -68,7 +68,7 @@ class HFModel:
             self.device, dtype = "cpu", torch.float32
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).to(self.device)
+        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(self.device)
         self.model.eval()
         self.model_id = model_id
         self.chat = "instruct" in model_id.lower()
@@ -83,7 +83,7 @@ class HFModel:
             text = flatten(messages)
         inputs = self.tok(text, return_tensors="pt").to(self.device)
         with self.torch.no_grad():
-            out = self.model.generate(**inputs, do_sample=False,
+            out = self.model.generate(**inputs, do_sample=False, temperature=None, top_p=None, top_k=None,
                                       max_new_tokens=self.settings["max_new_tokens"],
                                       pad_token_id=self.tok.eos_token_id)
         answer = self.tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
