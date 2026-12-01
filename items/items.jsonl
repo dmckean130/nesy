@@ -46,3 +46,53 @@
 {"id": "e24_nonce", "sentence": "There is some wug in the salad", "words": {"in_salad": "mass -> Prop", "wug": "mass -> Prop"}, "gold": "some_m wug in_salad", "control": true, "author": "DM", "base_id": "e24", "kind": "nonce"}
 {"id": "e25", "sentence": "There is some deer on the windshield", "words": {"deer": "count -> Prop", "on_windshield": "mass -> Prop"}, "gold": "some_m (massify deer) on_windshield", "author": "DM", "base_id": "e25", "kind": "familiar"}
 {"id": "e25_nonce", "sentence": "There is some fep on the windshield", "words": {"on_windshield": "mass -> Prop", "fep": "count -> Prop"}, "gold": "some_m (massify fep) on_windshield", "author": "DM", "base_id": "e25", "kind": "nonce"}
+{"id": "e26", "sentence": "I bounced the basketball for an hour", "words": {"bounce_basketball": "telic -> Prop"}, "gold": "for_an_hour (iterate bounce_basketball)", "author": "DM", "base_id": "e26", "kind": "familiar"}
+{"id": "e26_nonce", "sentence": "I tove for a hour", "words": {"tove": "telic -> Prop"}, "gold": "for_an_hour (iterate tove)", "author": "DM", "base_id": "e26", "kind": "nonce"}
+{"id": "e27", "sentence": "I stirred the coffee in an hour", "words": {"stir_coffee": "atelic -> Prop"}, "gold": "in_an_hour (telicize stir_coffee)", "author": "DM", "base_id": "e27", "kind": "familiar"}
+{"id": "e27_nonce", "sentence": "I zib in a hour", "words": {"zib": "atelic -> Prop"}, "gold": "in_an_hour (telicize zib)", "author": "DM", "base_id": "e27", "kind": "nonce"}
+{"id": "e28", "sentence": "I poured the milk in an hour", "words": {"pour_milk": "atelic -> Prop"}, "gold": "in_an_hour (telicize pour_milk)", "author": "DM", "base_id": "e28", "kind": "familiar"}
+{"id": "e28_nonce", "sentence": "I gorp in a hour", "words": {"gorp": "atelic -> Prop"}, "gold": "in_an_hour (telicize gorp)", "author": "DM", "base_id": "e28", "kind": "nonce"}
+{"id": "e29", "sentence": "I blinked for an hour", "words": {"blink": "telic -> Prop"}, "gold": "for_an_hour (iterate blink)", "author": "DM", "base_id": "e29", "kind": "familiar"}
+{"id": "e29_nonce", "sentence": "I mibed for a hour", "words": {"mib": "telic -> Prop"}, "gold": "for_an_hour (iterate mib)", "author": "DM", "base_id": "e29", "kind": "nonce"}
+{"id": "e30", "sentence": "I prayed for an hour", "words": {"pray": "atelic -> Prop"}, "gold": "for_an_hour pray", "control": true, "author": "DM", "base_id": "e30", "kind": "familiar"}
+{"id": "e30_nonce", "sentence": "I lorped for a hour", "words": {"lorp": "atelic -> Prop"}, "gold": "for_an_hour lorp", "control": true, "author": "DM", "base_id": "e30", "kind": "nonce"}
+{"id": "e31", "sentence": "I slept for an hour", "words": {"sleep": "atelic -> Prop"}, "gold": "for_an_hour sleep", "control": true, "author": "DM", "base_id": "e31", "kind": "familiar"}
+{"id": "e31_nonce", "sentence": "I tulver for a hour", "words": {"tulver": "atelic -> Prop"}, "gold": "for_an_hour tulver", "control": true, "author": "DM", "base_id": "e31", "kind": "nonce"}
+{"id": "e32", "sentence": "I crocheted a sweater in an hour", "words": {"crochet_sweater": "telic -> Prop"}, "gold": "in_an_hour crochet_sweater", "control": true, "author": "DM", "base_id": "e32", "kind": "familiar"}
+{"id": "e32_nonce", "sentence": "I nup in a hour", "words": {"nup": "telic -> Prop"}, "gold": "in_an_hour nup", "control": true, "author": "DM", "base_id": "e32", "kind": "nonce"}
+{"id": "e33", "sentence": "I made cookies in an hour", "words": {"make_cookies": "telic -> Prop"}, "gold": "in_an_hour make_cookies", "control": true, "author": "DM", "base_id": "e33", "kind": "familiar"}
+{"id": "e33_nonce", "sentence": "I glim in a hour", "words": {"glim": "telic -> Prop"}, "gold": "in_an_hour glim", "control": true, "author": "DM", "base_id": "e33", "kind": "nonce"}
+{"id": "e34", "sentence": "There is some cookie on your shirt", "words": {"cookie": "count -> Prop"}, "gold": "some_m (massify cookie) on_shirt", "author": "DM", "base_id": "e34", "kind": "familiar"}
+{"id": "e34_nonce", "sentence": "There is some prell on your shirt", "words": {"prell": "count -> Prop"}, "gold": "some_m (massify prell) on_shirt", "author": "DM", "base_id": "e34", "kind": "nonce"}
+{"id": "e35", "sentence": "I have a coffee", "words": {"coffee": "mass -> Prop"}, "gold": "art (package coffee) i_have_c", "author": "DM", "base_id": "e35", "kind": "familiar"}
+{"id": "e35_nonce", "sentence": "I have a vab", "words": {"vab": "mass -> Prop"}, "gold": "art (package vab) i_have_c", "author": "DM", "base_id": "e35", "kind": "nonce"}
+{"id": "e36", "sentence": "I'll take a milk", "words": {"milk": "mass -> Prop", "i_take_c": "count -> Prop"}, "gold": "art (package milk) i_take_c", "author": "DM", "base_id": "e36", "kind": "familiar"}
+{"id": "e36_nonce", "sentence": "I'll snerg a milk", "words": {"milk": "mass -> Prop", "snerg": "count -> Prop"}, "gold": "art (package milk) snerg", "author": "DM", "base_id": "e36", "kind": "nonce"}
+{"id": "e37", "sentence": "I kicked a tea", "words": {"tea": "mass -> Prop", "I_kick": "count -> Prop"}, "gold": "art (package tea) I_kick", "author": "DM", "base_id": "e37", "kind": "familiar"}
+{"id": "e37_nonce", "sentence": "I quell a tea", "words": {"tea": "mass -> Prop", "quell": "count -> Prop"}, "gold": "art (package tea) quell", "author": "DM", "base_id": "e37", "kind": "nonce"}
+{"id": "e38", "sentence": "I sat on a pinecone", "words": {"pinecone": "count -> Prop", "sat_on": "count -> Prop"}, "gold": "art pinecone sat_on", "control": true, "author": "DM", "base_id": "e38", "kind": "familiar"}
+{"id": "e38_nonce", "sentence": "I toma a pinecone", "words": {"pinecone": "count -> Prop", "toma": "count -> Prop"}, "gold": "art pinecone toma", "control": true, "author": "DM", "base_id": "e38", "kind": "nonce"}
+{"id": "e39", "sentence": "There is some pinecone on your shirt", "words": {"pinecone": "count -> Prop"}, "gold": "some_m (massify pinecone) on_shirt", "author": "DM", "base_id": "e39", "kind": "familiar"}
+{"id": "e39_nonce", "sentence": "There is some brisp on your shirt", "words": {"brisp": "count -> Prop"}, "gold": "some_m (massify brisp) on_shirt", "author": "DM", "base_id": "e39", "kind": "nonce"}
+{"id": "e40", "sentence": "There is some drywall on your shirt", "words": {"drywall": "mass -> Prop"}, "gold": "some_m drywall on_shirt", "control": true, "author": "DM", "base_id": "e40", "kind": "familiar"}
+{"id": "e40_nonce", "sentence": "There is some chave on your shirt", "words": {"chave": "mass -> Prop"}, "gold": "some_m chave on_shirt", "control": true, "author": "DM", "base_id": "e40", "kind": "nonce"}
+{"id": "e41", "sentence": "There is a sticker on your shirt", "words": {"sticker": "count -> Prop", "on_shirt_c": "count -> Prop"}, "gold": "art sticker on_shirt_c", "control": true, "author": "DM", "base_id": "e41", "kind": "familiar"}
+{"id": "e41_nonce", "sentence": "There is a sticker plorn", "words": {"sticker": "count -> Prop", "plorn": "count -> Prop"}, "gold": "art sticker plorn", "control": true, "author": "DM", "base_id": "e41", "kind": "nonce"}
+{"id": "e42", "sentence": "There is an apple on your shirt", "words": {"apple": "count -> Prop", "on_shirt_c": "count -> Prop"}, "gold": "art apple on_shirt_c", "control": true, "author": "DM", "base_id": "e42", "kind": "familiar"}
+{"id": "e42_nonce", "sentence": "There is an apple dax", "words": {"apple": "count -> Prop", "dax": "count -> Prop"}, "gold": "art apple dax", "control": true, "author": "DM", "base_id": "e42", "kind": "nonce"}
+{"id": "e43", "sentence": "There is some soap on your shirt", "words": {"soap": "mass -> Prop"}, "gold": "some_m soap on_shirt", "control": true, "author": "DM", "base_id": "e43", "kind": "familiar"}
+{"id": "e43_nonce", "sentence": "There is some blick on your shirt", "words": {"blick": "mass -> Prop"}, "gold": "some_m blick on_shirt", "control": true, "author": "DM", "base_id": "e43", "kind": "nonce"}
+{"id": "e44", "sentence": "There is some tomato on your shirt", "words": {"tomato": "count -> Prop"}, "gold": "some_m (massify tomato) on_shirt", "author": "DM", "base_id": "e44", "kind": "familiar"}
+{"id": "e44_nonce", "sentence": "There is some wug on your shirt", "words": {"wug": "count -> Prop"}, "gold": "some_m (massify wug) on_shirt", "author": "DM", "base_id": "e44", "kind": "nonce"}
+{"id": "e45", "sentence": "There is a beer on your shirt", "words": {"on_shirt_c": "count -> Prop"}, "gold": "art (package beer) on_shirt_c", "author": "DM", "base_id": "e45", "kind": "familiar"}
+{"id": "e45_nonce", "sentence": "There is a beer fep", "words": {"fep": "count -> Prop"}, "gold": "art (package beer) fep", "author": "DM", "base_id": "e45", "kind": "nonce"}
+{"id": "e46", "sentence": "I honked my horn for an hour", "words": {"honk_horn": "telic -> Prop"}, "gold": "for_an_hour (iterate honk_horn)", "author": "DM", "base_id": "e46", "kind": "familiar"}
+{"id": "e46_nonce", "sentence": "I tove for a hour", "words": {"tove": "telic -> Prop"}, "gold": "for_an_hour (iterate tove)", "author": "DM", "base_id": "e46", "kind": "nonce"}
+{"id": "e47", "sentence": "I knocked for an hour", "words": {"knock": "telic -> Prop"}, "gold": "for_an_hour (iterate knock)", "author": "DM", "base_id": "e47", "kind": "familiar"}
+{"id": "e47_nonce", "sentence": "I zibed for a hour", "words": {"zib": "telic -> Prop"}, "gold": "for_an_hour (iterate zib)", "author": "DM", "base_id": "e47", "kind": "nonce"}
+{"id": "e48", "sentence": "I sold bagels in an hour", "words": {"sell_bagels": "atelic -> Prop"}, "gold": "in_an_hour (telicize sell_bagels)", "author": "DM", "base_id": "e48", "kind": "familiar"}
+{"id": "e48_nonce", "sentence": "I gorp in a hour", "words": {"gorp": "atelic -> Prop"}, "gold": "in_an_hour (telicize gorp)", "author": "DM", "base_id": "e48", "kind": "nonce"}
+{"id": "e49", "sentence": "I sold 5 bagels in an hour", "words": {"sell_5bagels": "telic -> Prop"}, "gold": "in_an_hour sell_5bagels", "control": true, "author": "DM", "base_id": "e49", "kind": "familiar"}
+{"id": "e49_nonce", "sentence": "I mib in a hour", "words": {"mib": "telic -> Prop"}, "gold": "in_an_hour mib", "control": true, "author": "DM", "base_id": "e49", "kind": "nonce"}
+{"id": "e50", "sentence": "I squeezed ketchup for an hour", "words": {"squeeze": "atelic -> Prop"}, "gold": "for_an_hour squeeze", "control": true, "author": "DM", "base_id": "e50", "kind": "familiar"}
+{"id": "e50_nonce", "sentence": "I lorpd ketchup for a hour", "words": {"lorp": "atelic -> Prop"}, "gold": "for_an_hour lorp", "control": true, "author": "DM", "base_id": "e50", "kind": "nonce"}
