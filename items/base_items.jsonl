@@ -22,3 +22,36 @@
 {"id": "e22", "sentence": "There is some cow on the windshield",  "words": {"cow": "count -> Prop", "on_windshield" : "mass -> Prop"}, "gold": "some_m (massify cow) on_windshield",  "swap": [["cow", "cow"]], "author": "DM"}
 {"id": "e24", "sentence": "There is some beef in the salad",  "words": {"beef": "mass -> Prop", "in_salad" : "mass -> Prop"}, "gold": "some_m beef in_salad", "control": true, "swap": [["beef", "beef"]], "author": "DM"}
 {"id": "e25", "sentence": "There is some deer on the windshield",  "words": {"deer": "count -> Prop", "on_windshield" : "mass -> Prop"}, "gold": "some_m (massify deer) on_windshield", "swap": [["deer", "deer"]], "author": "DM"}
+{"id": "e26", "sentence": "I bounced the basketball for an hour",  "words": {"bounce_basketball": "telic -> Prop"}, "gold": "for_an_hour (iterate bounce_basketball)", "swap": [["bounce_basketball", "bounced the basketball"]], "author": "DM"}
+{"id": "e27", "sentence": "I stirred the coffee in an hour",  "words": {"stir_coffee": "atelic -> Prop"}, "gold": "in_an_hour (telicize stir_coffee)", "swap": [["stir_coffee", "stirred the coffee"]], "author": "DM"}
+{"id": "e28", "sentence": "I poured the milk in an hour",  "words": {"pour_milk": "atelic -> Prop"}, "gold": "in_an_hour (telicize pour_milk)", "swap": [["pour_milk", "poured the milk"]], "author": "DM"}
+{"id": "e29", "sentence": "I blinked for an hour",  "words": {"blink": "telic -> Prop"}, "gold": "for_an_hour (iterate blink)", "swap": [["blink", "blinked"]], "author": "DM"}
+{"id": "e30", "sentence": "I prayed for an hour",  "words": {"pray": "atelic -> Prop"}, "gold": "for_an_hour pray", "control": true, "swap": [["pray", "prayed"]], "author": "DM"}
+{"id": "e31", "sentence": "I slept for an hour",  "words": {"sleep": "atelic -> Prop"}, "gold": "for_an_hour sleep", "control": true, "swap": [["sleep", "slept"]], "author": "DM"}
+{"id": "e32", "sentence": "I crocheted a sweater in an hour",  "words": {"crochet_sweater": "telic -> Prop"}, "gold": "in_an_hour crochet_sweater", "control": true, "swap": [["crochet_sweater", "crocheted a sweater"]], "author": "DM"}
+{"id": "e33", "sentence": "I made cookies in an hour",  "words": {"make_cookies": "telic -> Prop"}, "gold": "in_an_hour make_cookies", "control": true, "swap": [["make_cookies", "made cookies"]], "author": "DM"}
+{"id": "e34", "sentence": "There is some cookie on your shirt",  "words": {"cookie": "count -> Prop"}, "gold": "some_m (massify cookie) on_shirt", "swap": [["cookie", "cookie"]], "author": "DM"}
+{"id": "e35", "sentence": "I have a coffee",  "words": {"coffee": "mass -> Prop"}, "gold": "art (package coffee) i_have_c", "swap": [["coffee", "coffee"]], "author": "DM"}
+{"id": "e36", "sentence": "I'll take a milk",  "words": {"milk": "mass -> Prop", "i_take_c": "count -> Prop"}, "gold": "art (package milk) i_take_c", "swap": [["i_take_c", "take"]], "author": "DM"}
+{"id": "e37", "sentence": "I kicked a tea",  "words": {"tea": "mass -> Prop", "I_kick": "count -> Prop"}, "gold": "art (package tea) I_kick", "swap": [["I_kick", "kicked"]], "author": "DM"}
+{"id": "e38", "sentence": "I sat on a pinecone",  "words": {"pinecone": "count -> Prop", "sat_on": "count -> Prop"}, "gold": "art pinecone sat_on", "control":true, "swap": [["sat_on", "sat on"]], "author": "DM"}
+{"id": "e39", "sentence": "There is some pinecone on your shirt",  "words": {"pinecone": "count -> Prop"}, "gold": "some_m (massify pinecone) on_shirt", "swap": [["pinecone", "pinecone"]], "author": "DM"}
+{"id": "e40", "sentence": "There is some drywall on your shirt",  "words": {"drywall": "mass -> Prop"}, "gold": "some_m drywall on_shirt", "control":true, "swap": [["drywall", "drywall"]], "author": "DM"}
+{"id": "e41", "sentence": "There is a sticker on your shirt",  "words": {"sticker": "count -> Prop", "on_shirt_c": "count -> Prop"}, "gold": "art sticker on_shirt_c", "control": true, "swap": [["on_shirt_c", "on your shirt"]], "author": "DM"}
+{"id": "e42", "sentence": "There is an apple on your shirt",  "words": {"apple": "count -> Prop", "on_shirt_c": "count -> Prop"}, "gold": "art apple on_shirt_c", "control": true, "swap": [["on_shirt_c", "on your shirt"]], "author": "DM"}
+{"id": "e43", "sentence": "There is some soap on your shirt",  "words": {"soap": "mass -> Prop"}, "gold": "some_m soap on_shirt", "control": true, "swap": [["soap", "soap"]], "author": "DM"}
+{"id": "e44", "sentence": "There is some tomato on your shirt",  "words": {"tomato": "count -> Prop"}, "gold": "some_m (massify tomato) on_shirt", "swap": [["tomato", "tomato"]], "author": "DM"}
+{"id": "e45", "sentence": "There is a beer on your shirt",  "words": {"on_shirt_c": "count -> Prop"}, "gold": "art (package beer) on_shirt_c", "swap": [["on_shirt_c", "on your shirt"]], "author": "DM"}
+{"id": "e46", "sentence": "I honked my horn for an hour",  "words": {"honk_horn": "telic -> Prop"}, "gold": "for_an_hour (iterate honk_horn)", "swap": [["honk_horn", "honked my horn"]], "author": "DM"}
+{"id": "e47", "sentence": "I knocked for an hour",  "words": {"knock": "telic -> Prop"}, "gold": "for_an_hour (iterate knock)", "swap": [["knock", "knocked"]], "author": "DM"}
+{"id": "e48", "sentence": "I sold bagels in an hour",  "words": {"sell_bagels": "atelic -> Prop"}, "gold": "in_an_hour (telicize sell_bagels)", "swap": [["sell_bagels", "sold bagels"]], "author": "DM"}
+{"id": "e49", "sentence": "I sold 5 bagels in an hour",  "words": {"sell_5bagels": "telic -> Prop"}, "gold": "in_an_hour sell_5bagels", "swap": [["sell_5bagels", "sold 5 bagels"]], "author": "DM"}
+{"id": "e50", "sentence": "I squeezed ketchup for an hour",  "words": {"squeeze": "atelic -> Prop"}, "gold": "for_an_hour squeeze", "swap": [["squeeze", "squeezed"]], "author": "DM"}
+
+
+
+
+
+
+
+
