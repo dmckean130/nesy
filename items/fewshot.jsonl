@@ -1,2 +1,3 @@
-{"id": "fs1", "sentence": "I have a pencil.", "words": {"pencil": "count -> Prop"}, "gold": "art pencil i_have_c", "author": "claude-example"}
-{"id": "fs2", "sentence": "There is egg on your shirt.", "words": {"egg": "count -> Prop", "some_m": "(mass -> Prop) -> (mass -> Prop) -> Prop"}, "gold": "some_m (massify egg) on_shirt", "author": "claude-example"}
+{"id": "fs1", "sentence": "I have a rock.", "words": {"rock": "count -> Prop"}, "gold": "art rock i_have_c", "author": "DM"}
+{"id": "fs2", "sentence": "There is some juice on your shirt.", "words": {"juice": "mass -> Prop"}, "gold": "some_m juice on_shirt", "author": "DM"}
+{"id": "fs3", "sentence": "I have a whiskey.", "words": {"whiskey": "mass -> Prop"}, "gold": "art (package whiskey) i_have_c", "author": "DM"}
