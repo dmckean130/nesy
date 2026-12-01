@@ -45,8 +45,8 @@
 {"id": "e46", "sentence": "I honked my horn for an hour",  "words": {"honk_horn": "telic -> Prop"}, "gold": "for_an_hour (iterate honk_horn)", "swap": [["honk_horn", "honked my horn"]], "author": "DM"}
 {"id": "e47", "sentence": "I knocked for an hour",  "words": {"knock": "telic -> Prop"}, "gold": "for_an_hour (iterate knock)", "swap": [["knock", "knocked"]], "author": "DM"}
 {"id": "e48", "sentence": "I sold bagels in an hour",  "words": {"sell_bagels": "atelic -> Prop"}, "gold": "in_an_hour (telicize sell_bagels)", "swap": [["sell_bagels", "sold bagels"]], "author": "DM"}
-{"id": "e49", "sentence": "I sold 5 bagels in an hour",  "words": {"sell_5bagels": "telic -> Prop"}, "gold": "in_an_hour sell_5bagels", "swap": [["sell_5bagels", "sold 5 bagels"]], "author": "DM"}
-{"id": "e50", "sentence": "I squeezed ketchup for an hour",  "words": {"squeeze": "atelic -> Prop"}, "gold": "for_an_hour squeeze", "swap": [["squeeze", "squeezed"]], "author": "DM"}
+{"id": "e49", "sentence": "I sold 5 bagels in an hour",  "words": {"sell_5bagels": "telic -> Prop"}, "gold": "in_an_hour sell_5bagels", "control": true, "swap": [["sell_5bagels", "sold 5 bagels"]], "author": "DM"}
+{"id": "e50", "sentence": "I squeezed ketchup for an hour",  "words": {"squeeze": "atelic -> Prop"}, "gold": "for_an_hour squeeze", "control": true, "swap": [["squeeze", "squeezed"]], "author": "DM"}
 
 
 
