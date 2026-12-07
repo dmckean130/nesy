@@ -1,6 +1,8 @@
 # nesy
 lean derivation checker
 
+Claude wrote everything below this line.
+
 ## Experiment harness
 
 Checks LLM-generated derivations against the coercion fragment (`nesy_sem_/CoercionSemantics.lean`) with Lean, with a repair loop that sends Lean's error back to the model.
