@@ -16,8 +16,8 @@ axiom extra : Type
 -- material constitution relation
 axiom mat_cons : mass -> count -> Prop
 
--- package relation - coerced count noun is portion, not container
-axiom pack_cons : count -> mass -> Prop
+-- package relation - unused
+--axiom pack_cons : count -> mass -> Prop
 
 axiom iter_cons : atelic -> telic -> Prop
 axiom tel_cons : telic -> atelic -> Prop
@@ -62,7 +62,7 @@ def massify : (count -> Prop) -> (mass -> Prop) :=
 
 -- `package`
 def package : (mass -> Prop) -> (count -> Prop) :=
-  fun (p₁ : mass -> Prop) => fun(x : count) => ∃u, (pack_cons x u) ∧ (p₁ u)
+  fun (p₁ : mass -> Prop) => fun(x : count) => ∃u, (mat_cons u x) ∧ (p₁ u)
 
 --instance : Coe (mass -> Prop) (count -> Prop) := ⟨package⟩
 

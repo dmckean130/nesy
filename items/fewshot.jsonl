@@ -1,3 +1,6 @@
 {"id": "fs1", "sentence": "I have a rock.", "words": {"rock": "count -> Prop"}, "gold": "art rock i_have_c", "author": "DM"}
 {"id": "fs2", "sentence": "There is some juice on your shirt.", "words": {"juice": "mass -> Prop"}, "gold": "some_m juice on_shirt", "author": "DM"}
 {"id": "fs3", "sentence": "I have a whiskey.", "words": {"whiskey": "mass -> Prop"}, "gold": "art (package whiskey) i_have_c", "author": "DM"}
+{"id": "fs4", "sentence": "There is some apple on your shirt", "gold": "some_m (massify apple) on_shirt", "author": "DM"}
+{"id": "fs5", "sentence": "I jumped for an hour.", "words": {"jump": "telic -> Prop"}, "gold": "for_an_hour (iterate jump)", "author": "DM"}
+{"id": "fs6", "sentence": "I ran around in an hour.", "words": {"run_around": "atelic -> Prop"}, "gold": "in_an_hour (telicize run_around)", "author": "DM"}

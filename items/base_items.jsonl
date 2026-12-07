@@ -1,5 +1,5 @@
 {"id": "e01", "sentence": "I have a beer.", "gold": "art (package beer) i_have_c",  "swap": [["beer", "beer"]], "author": "DM"}
-{"id": "e02", "sentence": "There is some apple on the shirt", "gold": "some_m (massify apple) on_shirt", "swap": [["apple", "apple"]], "author": "DM"}
+{"id": "e02", "sentence": "There is some orange on the shirt", "words": {"orange": "mass -> Prop"}, "gold": "some_m (massify orange) on_shirt", "swap": [["orange", "orange"]], "author": "DM"}
 {"id": "e03", "sentence": "I have an apple", "gold": "art apple i_have_c", "control": true, "swap": [["apple", "apple"]], "author": "DM"}
 {"id": "e04", "sentence": "There is some beer on the shirt", "gold": "some_m beer on_shirt", "control": true, "swap": [["beer", "beer"]], "author": "DM"}
 {"id": "e05", "sentence": "I have a wine", "words": {"wine": "mass -> Prop"}, "gold": "art (package wine) i_have_c", "swap": [["wine", "wine"]], "author": "DM"}
@@ -17,7 +17,7 @@
 {"id": "e17", "sentence": "He built the house in an hour",  "words": {"build_house": "telic -> Prop"}, "gold": "in_an_hour build_house",  "control": true, "swap": [["build_house", "built the house"]], "author": "DM"}
 {"id": "e18", "sentence": "He skated for an hour",  "words": {"skate": "atelic -> Prop"}, "gold": "for_an_hour skate", "control": true, "swap": [["skate", "skated"]], "author": "DM"}
 {"id": "e19", "sentence": "He swam in an hour",  "words": {"swim": "atelic -> Prop"}, "gold": "in_an_hour (telicize swim)", "swap": [["swim", "swam"]], "author": "DM"}
-{"id": "e20", "sentence": "He jumped for an hour",  "words": {"jump": "telic -> Prop"}, "gold": "for_an_hour (iterate jump)", "swap": [["jump", "jumped"]], "author": "DM"}
+{"id": "e20", "sentence": "He sniffed for an hour",  "words": {"sniff": "telic -> Prop"}, "gold": "for_an_hour (iterate sniff)", "swap": [["sniff", "sniffed"]], "author": "DM"}
 {"id": "e21", "sentence": "I finished the paper in an hour",  "words": {"finish_paper": "telic -> Prop"}, "gold": "in_an_hour finish_paper",  "control": true, "swap": [["finish_paper", "finished the paper"]], "author": "DM"}
 {"id": "e22", "sentence": "There is some cow on the windshield",  "words": {"cow": "count -> Prop", "on_windshield" : "mass -> Prop"}, "gold": "some_m (massify cow) on_windshield",  "swap": [["cow", "cow"]], "author": "DM"}
 {"id": "e24", "sentence": "There is some beef in the salad",  "words": {"beef": "mass -> Prop", "in_salad" : "mass -> Prop"}, "gold": "some_m beef in_salad", "control": true, "swap": [["beef", "beef"]], "author": "DM"}
@@ -47,11 +47,104 @@
 {"id": "e48", "sentence": "I sold bagels in an hour",  "words": {"sell_bagels": "atelic -> Prop"}, "gold": "in_an_hour (telicize sell_bagels)", "swap": [["sell_bagels", "sold bagels"]], "author": "DM"}
 {"id": "e49", "sentence": "I sold 5 bagels in an hour",  "words": {"sell_5bagels": "telic -> Prop"}, "gold": "in_an_hour sell_5bagels", "control": true, "swap": [["sell_5bagels", "sold 5 bagels"]], "author": "DM"}
 {"id": "e50", "sentence": "I squeezed ketchup for an hour",  "words": {"squeeze": "atelic -> Prop"}, "gold": "for_an_hour squeeze", "control": true, "swap": [["squeeze", "squeezed"]], "author": "DM"}
-
-
-
-
-
-
-
-
+{"id": "e51", "sentence": "I have a pudding.", "words": {"pudding": "mass -> Prop"}, "gold": "art (package pudding) i_have_c",  "swap": [["pudding", "pudding"]], "author": "DM"}
+{"id": "e52", "sentence": "There is some breadcrumb on the shirt", "words": {"breadcrumb": "count -> Prop"}, "gold": "some_m (massify breadcrumb) on_shirt", "swap": [["breadcrumb", "breadcrumb"]], "author": "DM"}
+{"id": "e53", "sentence": "I have an orange", "words": {"orange": "count -> Prop"}, "gold": "art orange i_have_c", "control": true, "swap": [["orange", "orange"]], "author": "DM"}
+{"id": "e54", "sentence": "There is some bread on the shirt", "words": {"bread": "mass -> Prop"}, "gold": "some_m bread on_shirt", "control": true, "swap": [["bread", "bread"]], "author": "DM"}
+{"id": "e55", "sentence": "I have an ice cream", "words": {"icecream": "mass -> Prop"}, "gold": "art (package icecream) i_have_c", "swap": [["icecream", "ice cream"]], "author": "DM"}
+{"id": "e56", "sentence": "There is some snow on the shirt", "words": {"snow": "mass -> Prop"}, "gold": "some_m snow on_shirt", "control": true, "swap": [["snow", "snow"]], "author": "DM"}
+{"id": "e57", "sentence": "I have a blanket", "words": {"blanket": "count -> Prop"}, "gold": "art blanket i_have_c", "control": true, "swap": [["blanket", "blanket"]], "author": "DM"}
+{"id": "e58", "sentence": "There is some rice in the cup", "words": {"rice": "mass -> Prop", "in_cup" : "mass -> Prop"}, "gold": "some_m rice in_cup",  "control": true, "swap": [["rice", "rice"]], "author": "DM"}
+{"id": "e59", "sentence": "There is some apple on the blanket", "words": {"on_blanket": "mass -> Prop"}, "gold": "some_m (massify apple) on_blanket", "swap": [["on_blanket", "on the blanket"]], "author": "DM"}
+{"id": "e60", "sentence": "I threw a bread", "words": {"I_throw": "count -> Prop", "bread" : "mass -> Prop"}, "gold": "art (package bread) I_throw", "swap": [["I_throw", "threw"],["bread", "bread"]], "author": "DM"}
+{"id": "e61", "sentence": "I crushed an apple", "words": {"I_crush": "count -> Prop"}, "gold": "art apple I_crush", "control": true, "swap": [["I_crush", "crushed"]],  "author": "DM"}
+{"id": "e62", "sentence": "I ordered a soup", "words": {"soup": "mass -> Prop", "I_order": "count -> Prop"}, "gold": "art (package soup) I_order", "swap": [["soup", "soup"]], "author": "Claude"}
+{"id": "e63", "sentence": "I have a juice", "words": {"juice": "mass -> Prop"}, "gold": "art (package juice) i_have_c", "swap": [["juice", "juice"]], "author": "Claude"}
+{"id": "e64", "sentence": "I spilled a soda", "words": {"soda": "mass -> Prop", "I_spill": "count -> Prop"}, "gold": "art (package soda) I_spill", "swap": [["I_spill", "spilled"]], "author": "Claude"}
+{"id": "e65", "sentence": "There is a coffee on the table", "words": {"coffee": "mass -> Prop", "on_table_c": "count -> Prop"}, "gold": "art (package coffee) on_table_c", "swap": [["on_table_c", "on the table"]], "author": "Claude"}
+{"id": "e66", "sentence": "I dropped a yogurt", "words": {"yogurt": "mass -> Prop", "I_drop": "count -> Prop"}, "gold": "art (package yogurt) I_drop", "swap": [["yogurt", "yogurt"]], "author": "Claude"}
+{"id": "e67", "sentence": "I bought a lemonade", "words": {"lemonade": "mass -> Prop", "I_buy": "count -> Prop"}, "gold": "art (package lemonade) I_buy", "swap": [["lemonade", "lemonade"]], "author": "Claude"}
+{"id": "e68", "sentence": "I have a gin", "words": {"gin": "mass -> Prop"}, "gold": "art (package gin) i_have_c", "swap": [["gin", "gin"]], "author": "DM"}
+{"id": "e69", "sentence": "There is a soup in the fridge", "words": {"soup": "mass -> Prop", "in_fridge_c": "count -> Prop"}, "gold": "art (package soup) in_fridge_c", "swap": [["in_fridge_c", "in the fridge"]], "author": "Claude"}
+{"id": "e70", "sentence": "I'll take a water", "words": {"water": "mass -> Prop", "i_take_c": "count -> Prop"}, "gold": "art (package water) i_take_c", "swap": [["water", "water"]], "author": "Claude"}
+{"id": "e71", "sentence": "I ordered a sandwich", "words": {"sandwich": "count -> Prop", "I_order": "count -> Prop"}, "gold": "art sandwich I_order", "control": true, "swap": [["sandwich", "sandwich"]], "author": "Claude"}
+{"id": "e72", "sentence": "I have a pencil", "words": {"pencil": "count -> Prop"}, "gold": "art pencil i_have_c", "control": true, "swap": [["pencil", "pencil"]], "author": "Claude"}
+{"id": "e73", "sentence": "I dropped a plate", "words": {"plate": "count -> Prop", "I_drop": "count -> Prop"}, "gold": "art plate I_drop", "control": true, "swap": [["I_drop", "dropped"]], "author": "Claude"}
+{"id": "e74", "sentence": "There is a spoon on the table", "words": {"spoon": "count -> Prop", "on_table_c": "count -> Prop"}, "gold": "art spoon on_table_c", "control": true, "swap": [["on_table_c", "on the table"]], "author": "Claude"}
+{"id": "e75", "sentence": "I bought a lamp", "words": {"lamp": "count -> Prop", "I_buy": "count -> Prop"}, "gold": "art lamp I_buy", "control": true, "swap": [["lamp", "lamp"]], "author": "Claude"}
+{"id": "e76", "sentence": "There is an egg in the fridge", "words": {"egg": "count -> Prop", "in_fridge_c": "count -> Prop"}, "gold": "art egg in_fridge_c", "control": true, "swap": [["in_fridge_c", "in the fridge"]], "author": "Claude"}
+{"id": "e77", "sentence": "I'll take a ticket", "words": {"ticket": "count -> Prop", "i_take_c": "count -> Prop"}, "gold": "art ticket i_take_c", "control": true, "swap": [["i_take_c", "take"]], "author": "Claude"}
+{"id": "e78", "sentence": "I threw a rock", "words": {"rock": "count -> Prop", "I_throw": "count -> Prop"}, "gold": "art rock I_throw", "control": true, "swap": [["I_throw", "threw"]], "author": "Claude"}
+{"id": "e79", "sentence": "I have a banana", "words": {"banana": "count -> Prop"}, "gold": "art banana i_have_c", "control": true, "swap": [["banana", "banana"]], "author": "Claude"}
+{"id": "e80", "sentence": "I kicked a ball", "words": {"ball": "count -> Prop", "I_kick": "count -> Prop"}, "gold": "art ball I_kick", "control": true, "swap": [["ball", "ball"]], "author": "Claude"}
+{"id": "e81", "sentence": "There is some egg on your shirt", "words": {"egg": "count -> Prop"}, "gold": "some_m (massify egg) on_shirt", "swap": [["egg", "egg"]], "author": "Claude"}
+{"id": "e82", "sentence": "There is some banana in the smoothie", "words": {"banana": "count -> Prop", "in_smoothie": "mass -> Prop"}, "gold": "some_m (massify banana) in_smoothie", "swap": [["banana", "banana"]], "author": "Claude"}
+{"id": "e83", "sentence": "There is some chicken in the salad", "words": {"chicken": "count -> Prop", "in_salad": "mass -> Prop"}, "gold": "some_m (massify chicken) in_salad", "swap": [["chicken", "chicken"]], "author": "Claude"}
+{"id": "e84", "sentence": "There is some squirrel on the road", "words": {"squirrel": "count -> Prop", "on_road": "mass -> Prop"}, "gold": "some_m (massify squirrel) on_road", "swap": [["squirrel", "squirrel"]], "author": "Claude"}
+{"id": "e85", "sentence": "There is some carrot in the soup", "words": {"carrot": "count -> Prop", "in_soup": "mass -> Prop"}, "gold": "some_m (massify carrot) in_soup", "swap": [["carrot", "carrot"]], "author": "Claude"}
+{"id": "e86", "sentence": "There is some onion on the plate", "words": {"onion": "count -> Prop", "on_plate": "mass -> Prop"}, "gold": "some_m (massify onion) on_plate", "swap": [["onion", "onion"]], "author": "Claude"}
+{"id": "e87", "sentence": "There is some potato on the floor", "words": {"potato": "count -> Prop", "on_floor": "mass -> Prop"}, "gold": "some_m (massify potato) on_floor", "swap": [["on_floor", "on the floor"]], "author": "Claude"}
+{"id": "e88", "sentence": "There is some strawberry in the yogurt", "words": {"strawberry": "count -> Prop", "in_yogurt": "mass -> Prop"}, "gold": "some_m (massify strawberry) in_yogurt", "swap": [["strawberry", "strawberry"]], "author": "Claude"}
+{"id": "e89", "sentence": "There is some bug on the windshield", "words": {"bug": "count -> Prop", "on_windshield": "mass -> Prop"}, "gold": "some_m (massify bug) on_windshield", "swap": [["bug", "bug"]], "author": "Claude"}
+{"id": "e90", "sentence": "There is some crayon on the wall", "words": {"crayon": "count -> Prop", "on_wall": "mass -> Prop"}, "gold": "some_m (massify crayon) on_wall", "swap": [["crayon", "crayon"]], "author": "Claude"}
+{"id": "e91", "sentence": "There is some mud on your shirt", "words": {"mud": "mass -> Prop"}, "gold": "some_m mud on_shirt", "control": true, "swap": [["mud", "mud"]], "author": "Claude"}
+{"id": "e92", "sentence": "There is some yogurt in the smoothie", "words": {"yogurt": "mass -> Prop", "in_smoothie": "mass -> Prop"}, "gold": "some_m yogurt in_smoothie", "control": true, "swap": [["yogurt", "yogurt"]], "author": "Claude"}
+{"id": "e93", "sentence": "There is some salt in the soup", "words": {"salt": "mass -> Prop", "in_soup": "mass -> Prop"}, "gold": "some_m salt in_soup", "control": true, "swap": [["salt", "salt"]], "author": "Claude"}
+{"id": "e94", "sentence": "There is some gravel on the road", "words": {"gravel": "mass -> Prop", "on_road": "mass -> Prop"}, "gold": "some_m gravel on_road", "control": true, "swap": [["gravel", "gravel"]], "author": "Claude"}
+{"id": "e95", "sentence": "There is some flour on the floor", "words": {"flour": "mass -> Prop", "on_floor": "mass -> Prop"}, "gold": "some_m flour on_floor", "control": true, "swap": [["on_floor", "on the floor"]], "author": "Claude"}
+{"id": "e96", "sentence": "There is some sugar in the cup", "words": {"sugar": "mass -> Prop", "in_cup": "mass -> Prop"}, "gold": "some_m sugar in_cup", "control": true, "swap": [["sugar", "sugar"]], "author": "Claude"}
+{"id": "e97", "sentence": "There is some paint on the wall", "words": {"paint": "mass -> Prop", "on_wall": "mass -> Prop"}, "gold": "some_m paint on_wall", "control": true, "swap": [["paint", "paint"]], "author": "Claude"}
+{"id": "e98", "sentence": "There is some honey in the yogurt", "words": {"honey": "mass -> Prop", "in_yogurt": "mass -> Prop"}, "gold": "some_m honey in_yogurt", "control": true, "swap": [["honey", "honey"]], "author": "Claude"}
+{"id": "e99", "sentence": "There is some dust on the windshield", "words": {"dust": "mass -> Prop", "on_windshield": "mass -> Prop"}, "gold": "some_m dust on_windshield", "control": true, "swap": [["dust", "dust"]], "author": "Claude"}
+{"id": "e100", "sentence": "There is some gravy on the plate", "words": {"gravy": "mass -> Prop", "on_plate": "mass -> Prop"}, "gold": "some_m gravy on_plate", "control": true, "swap": [["gravy", "gravy"]], "author": "Claude"}
+{"id": "e101", "sentence": "I sneezed for an hour", "words": {"sneeze": "telic -> Prop"}, "gold": "for_an_hour (iterate sneeze)", "swap": [["sneeze", "sneezed"]], "author": "Claude"}
+{"id": "e102", "sentence": "He hiccupped for an hour", "words": {"hiccup": "telic -> Prop"}, "gold": "for_an_hour (iterate hiccup)", "swap": [["hiccup", "hiccupped"]], "author": "Claude"}
+{"id": "e103", "sentence": "I clapped for an hour", "words": {"clap": "telic -> Prop"}, "gold": "for_an_hour (iterate clap)", "swap": [["clap", "clapped"]], "author": "Claude"}
+{"id": "e104", "sentence": "She nodded for an hour", "words": {"nod": "telic -> Prop"}, "gold": "for_an_hour (iterate nod)", "swap": [["nod", "nodded"]], "author": "Claude"}
+{"id": "e105", "sentence": "I kicked the ball for an hour", "words": {"kick_ball": "telic -> Prop"}, "gold": "for_an_hour (iterate kick_ball)", "swap": [["kick_ball", "kicked the ball"]], "author": "Claude"}
+{"id": "e106", "sentence": "I tapped the table for an hour", "words": {"tap_table": "telic -> Prop"}, "gold": "for_an_hour (iterate tap_table)", "swap": [["tap_table", "tapped the table"]], "author": "Claude"}
+{"id": "e107", "sentence": "He winked for an hour", "words": {"wink": "telic -> Prop"}, "gold": "for_an_hour (iterate wink)", "swap": [["wink", "winked"]], "author": "Claude"}
+{"id": "e108", "sentence": "The dog barked for an hour", "words": {"bark": "telic -> Prop"}, "gold": "for_an_hour (iterate bark)", "swap": [["bark", "barked"]], "author": "Claude"}
+{"id": "e109", "sentence": "I hit the drum for an hour", "words": {"hit_drum": "telic -> Prop"}, "gold": "for_an_hour (iterate hit_drum)", "swap": [["hit_drum", "hit the drum"]], "author": "Claude"}
+{"id": "e110", "sentence": "I slammed the door for an hour", "words": {"slam_door": "telic -> Prop"}, "gold": "for_an_hour (iterate slam_door)", "swap": [["slam_door", "slammed the door"]], "author": "Claude"}
+{"id": "e111", "sentence": "I rang the doorbell for an hour", "words": {"ring_doorbell": "telic -> Prop"}, "gold": "for_an_hour (iterate ring_doorbell)", "swap": [["ring_doorbell", "rang the doorbell"]], "author": "Claude"}
+{"id": "e112", "sentence": "I flipped the coin for an hour", "words": {"flip_coin": "telic -> Prop"}, "gold": "for_an_hour (iterate flip_coin)", "swap": [["flip_coin", "flipped the coin"]], "author": "Claude"}
+{"id": "e113", "sentence": "He swam for an hour", "words": {"swim": "atelic -> Prop"}, "gold": "for_an_hour swim", "control": true, "swap": [["swim", "swam"]], "author": "Claude"}
+{"id": "e114", "sentence": "I walked for an hour", "words": {"walk": "atelic -> Prop"}, "gold": "for_an_hour walk", "control": true, "swap": [["walk", "walked"]], "author": "Claude"}
+{"id": "e115", "sentence": "I read for an hour", "words": {"read": "atelic -> Prop"}, "gold": "for_an_hour read", "control": true, "swap": [["read", "read"]], "author": "Claude"}
+{"id": "e116", "sentence": "She danced for an hour", "words": {"dance": "atelic -> Prop"}, "gold": "for_an_hour dance", "control": true, "swap": [["dance", "danced"]], "author": "Claude"}
+{"id": "e117", "sentence": "I stirred the coffee for an hour", "words": {"stir_coffee": "atelic -> Prop"}, "gold": "for_an_hour stir_coffee", "control": true, "swap": [["stir_coffee", "stirred the coffee"]], "author": "Claude"}
+{"id": "e118", "sentence": "It rained for an hour", "words": {"rain": "atelic -> Prop"}, "gold": "for_an_hour rain", "control": true, "swap": [["rain", "rained"]], "author": "Claude"}
+{"id": "e119", "sentence": "I waited for an hour", "words": {"wait": "atelic -> Prop"}, "gold": "for_an_hour wait", "control": true, "swap": [["wait", "waited"]], "author": "Claude"}
+{"id": "e120", "sentence": "He sang for an hour", "words": {"sing": "atelic -> Prop"}, "gold": "for_an_hour sing", "control": true, "swap": [["sing", "sang"]], "author": "Claude"}
+{"id": "e121", "sentence": "I pushed the cart for an hour", "words": {"push_cart": "atelic -> Prop"}, "gold": "for_an_hour push_cart", "control": true, "swap": [["push_cart", "pushed the cart"]], "author": "Claude"}
+{"id": "e122", "sentence": "The baby cried for an hour", "words": {"cry": "atelic -> Prop"}, "gold": "for_an_hour cry", "control": true, "swap": [["cry", "cried"]], "author": "Claude"}
+{"id": "e123", "sentence": "I played the piano for an hour", "words": {"play_piano": "atelic -> Prop"}, "gold": "for_an_hour play_piano", "control": true, "swap": [["play_piano", "played the piano"]], "author": "Claude"}
+{"id": "e124", "sentence": "I talked for an hour", "words": {"talk": "atelic -> Prop"}, "gold": "for_an_hour talk", "control": true, "swap": [["talk", "talked"]], "author": "Claude"}
+{"id": "e125", "sentence": "I sold bagels for an hour", "words": {"sell_bagels": "atelic -> Prop"}, "gold": "for_an_hour sell_bagels", "control": true, "swap": [["sell_bagels", "sold bagels"]], "author": "Claude"}
+{"id": "e126", "sentence": "I walked in an hour", "words": {"walk": "atelic -> Prop"}, "gold": "in_an_hour (telicize walk)", "swap": [["walk", "walked"]], "author": "Claude"}
+{"id": "e127", "sentence": "I drove in an hour", "words": {"drive": "atelic -> Prop"}, "gold": "in_an_hour (telicize drive)", "swap": [["drive", "drove"]], "author": "Claude"}
+{"id": "e128", "sentence": "I pushed the cart in an hour", "words": {"push_cart": "atelic -> Prop"}, "gold": "in_an_hour (telicize push_cart)", "swap": [["push_cart", "pushed the cart"]], "author": "Claude"}
+{"id": "e129", "sentence": "I drank coffee in an hour", "words": {"drink_coffee": "atelic -> Prop"}, "gold": "in_an_hour (telicize drink_coffee)", "swap": [["drink_coffee", "drank coffee"]], "author": "Claude"}
+{"id": "e130", "sentence": "I ate soup in an hour", "words": {"eat_soup": "atelic -> Prop"}, "gold": "in_an_hour (telicize eat_soup)", "swap": [["eat_soup", "ate soup"]], "author": "Claude"}
+{"id": "e131", "sentence": "I biked in an hour", "words": {"bike": "atelic -> Prop"}, "gold": "in_an_hour (telicize bike)", "swap": [["bike", "biked"]], "author": "Claude"}
+{"id": "e132", "sentence": "He hiked in an hour", "words": {"hike": "atelic -> Prop"}, "gold": "in_an_hour (telicize hike)", "swap": [["hike", "hiked"]], "author": "Claude"}
+{"id": "e133", "sentence": "I carried the box in an hour", "words": {"carry_box": "atelic -> Prop"}, "gold": "in_an_hour (telicize carry_box)", "swap": [["carry_box", "carried the box"]], "author": "Claude"}
+{"id": "e134", "sentence": "I wrote letters in an hour", "words": {"write_letters": "atelic -> Prop"}, "gold": "in_an_hour (telicize write_letters)", "swap": [["write_letters", "wrote letters"]], "author": "Claude"}
+{"id": "e135", "sentence": "I painted in an hour", "words": {"paint": "atelic -> Prop"}, "gold": "in_an_hour (telicize paint)", "swap": [["paint", "painted"]], "author": "Claude"}
+{"id": "e136", "sentence": "She read in an hour", "words": {"read": "atelic -> Prop"}, "gold": "in_an_hour (telicize read)", "swap": [["read", "read"]], "author": "Claude"}
+{"id": "e137", "sentence": "I chased the dog in an hour", "words": {"chase_dog": "atelic -> Prop"}, "gold": "in_an_hour (telicize chase_dog)", "swap": [["chase_dog", "chased the dog"]], "author": "Claude"}
+{"id": "e138", "sentence": "I baked bread in an hour", "words": {"bake_bread": "atelic -> Prop"}, "gold": "in_an_hour (telicize bake_bread)", "swap": [["bake_bread", "baked bread"]], "author": "Claude"}
+{"id": "e139", "sentence": "I drank 3 coffees in an hour", "words": {"drink_3coffees": "telic -> Prop"}, "gold": "in_an_hour drink_3coffees", "control": true, "swap": [["drink_3coffees", "drank 3 coffees"]], "author": "Claude"}
+{"id": "e140", "sentence": "I wrote 4 letters in an hour", "words": {"write_4letters": "telic -> Prop"}, "gold": "in_an_hour write_4letters", "control": true, "swap": [["write_4letters", "wrote 4 letters"]], "author": "Claude"}
+{"id": "e141", "sentence": "I baked a loaf of bread in an hour", "words": {"bake_loaf": "telic -> Prop"}, "gold": "in_an_hour bake_loaf", "control": true, "swap": [["bake_loaf", "baked a loaf of bread"]], "author": "Claude"}
+{"id": "e142", "sentence": "I drove to work in an hour", "words": {"drive_to_work": "telic -> Prop"}, "gold": "in_an_hour drive_to_work", "control": true, "swap": [["drive_to_work", "drove to work"]], "author": "Claude"}
+{"id": "e143", "sentence": "I walked to the store in an hour", "words": {"walk_to_store": "telic -> Prop"}, "gold": "in_an_hour walk_to_store", "control": true, "swap": [["walk_to_store", "walked to the store"]], "author": "Claude"}
+{"id": "e144", "sentence": "He painted the fence in an hour", "words": {"paint_fence": "telic -> Prop"}, "gold": "in_an_hour paint_fence", "control": true, "swap": [["paint_fence", "painted the fence"]], "author": "Claude"}
+{"id": "e145", "sentence": "I read the book in an hour", "words": {"read_book": "telic -> Prop"}, "gold": "in_an_hour read_book", "control": true, "swap": [["read_book", "read the book"]], "author": "Claude"}
+{"id": "e146", "sentence": "I fixed the sink in an hour", "words": {"fix_sink": "telic -> Prop"}, "gold": "in_an_hour fix_sink", "control": true, "swap": [["fix_sink", "fixed the sink"]], "author": "Claude"}
+{"id": "e147", "sentence": "She solved the puzzle in an hour", "words": {"solve_puzzle": "telic -> Prop"}, "gold": "in_an_hour solve_puzzle", "control": true, "swap": [["solve_puzzle", "solved the puzzle"]], "author": "Claude"}
+{"id": "e148", "sentence": "I mowed the lawn in an hour", "words": {"mow_lawn": "telic -> Prop"}, "gold": "in_an_hour mow_lawn", "control": true, "swap": [["mow_lawn", "mowed the lawn"]], "author": "Claude"}
+{"id": "e149", "sentence": "I cleaned the kitchen in an hour", "words": {"clean_kitchen": "telic -> Prop"}, "gold": "in_an_hour clean_kitchen", "control": true, "swap": [["clean_kitchen", "cleaned the kitchen"]], "author": "Claude"}
+{"id": "e150", "sentence": "He climbed the hill in an hour", "words": {"climb_hill": "telic -> Prop"}, "gold": "in_an_hour climb_hill", "control": true, "swap": [["climb_hill", "climbed the hill"]], "author": "Claude"}
+{"id": "e151", "sentence": "I ate the sandwich in an hour", "words": {"eat_sandwich": "telic -> Prop"}, "gold": "in_an_hour eat_sandwich", "control": true, "swap": [["eat_sandwich", "ate the sandwich"]], "author": "Claude"}
