@@ -1,0 +1,3 @@
+{"id": "fs1", "sentence": "I have a rock.", "words": {"rock": "count -> Prop"}, "gold": "art rock i_have_c", "author": "DM"}
+{"id": "fs2", "sentence": "There is some juice on your shirt.", "words": {"juice": "mass -> Prop"}, "gold": "some_m juice on_shirt", "author": "DM"}
+{"id": "fs3", "sentence": "I have a whiskey.", "words": {"whiskey": "mass -> Prop"}, "gold": "art (package whiskey) i_have_c", "author": "DM"}

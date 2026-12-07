@@ -1,10 +1,12 @@
 """Summarize results/*.jsonl into the tables for the slides.
 
-    python harness/score.py            # prints markdown tables, writes results/summary.md
+    python harness/score.py                        # reads results/, writes results/summary.md
+    python harness/score.py results_r3_zeroshot    # any other results folder
 """
 from __future__ import annotations
 
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -18,8 +20,9 @@ def pct(xs) -> str:
 
 
 def main():
+    res_dir = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "results")
     runs = {}
-    for p in sorted((ROOT / "results").glob("*.jsonl")):
+    for p in sorted(res_dir.glob("*.jsonl")):
         recs = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
         if recs:
             runs[p.stem] = recs
@@ -78,7 +81,7 @@ def main():
         out.append(f"| {n} | {len(d)} | {pct(bool(r['explicit_shifts']) for r in d)} |")
 
     text = "\n".join(out) + "\n"
-    (ROOT / "results" / "summary.md").write_text(text, encoding="utf-8")
+    (res_dir / "summary.md").write_text(text, encoding="utf-8")
     print(text)
 
 

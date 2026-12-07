@@ -50,6 +50,8 @@ def main():
                     help="what the repair loop sends back on a Lean failure: the failure type only "
                          "(default) or Lean's full error message")
     ap.add_argument("--limit", type=int, default=None, help="only the first N items (testing)")
+    ap.add_argument("--out", default="results",
+                    help="folder for the results file (use one folder per few-shot condition)")
     ap.add_argument("--entail", action="store_true",
                     help="also ask the model to judge entailment (dropped from the plan; off by default)")
     args = ap.parse_args()
@@ -60,14 +62,15 @@ def main():
     lex_text = lexicon.describe()
 
     suffix = "" if args.feedback == "category" else "-fullfeedback"
-    out_path = ROOT / "results" / f"{args.model}{suffix}.jsonl"
+    out_path = ROOT / args.out / f"{args.model}{suffix}.jsonl"
     out_path.parent.mkdir(exist_ok=True)
     done = {(r["task"], r["item_id"]) for r in read_jsonl(out_path)}
 
     model = models.load(args.model, reasoning_effort=args.reasoning_effort)
     meta = {"model": args.model, "model_id": model.model_id, "settings": model.settings,
             "date": datetime.date.today().isoformat(), "max_repair_rounds": args.rounds,
-            "feedback_mode": args.feedback}
+            "feedback_mode": args.feedback,
+            "fewshot_file": Path(args.fewshot).name, "n_fewshot": len(fewshot)}
     print(f"{args.model}: {len(items)} items -> {out_path}")
 
     with out_path.open("a", encoding="utf-8") as out:
