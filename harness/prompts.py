@@ -9,8 +9,8 @@ for grouping, e.g. `f (g x) y`. The whole term must have type Prop.
 
 Lean uses coercion operators to model coercion semantics. When a word's type doesn't fit where the sentence puts it, 
 the sentence involves a coercion. Repair the mismatch by applying one of these operators:
-  massify  : (count -> Prop) -> (mass -> Prop)      a count noun used as mass ('apple on your shirt')
-  package  : (mass -> Prop) -> (count -> Prop)      a mass noun used as count ('a beer' = a portion)
+  massify  : (count -> Prop) -> (mass -> Prop)      a count noun used as mass
+  package  : (mass -> Prop) -> (count -> Prop)      a mass noun used as count
   iterate  : (telic -> Prop) -> (atelic -> Prop)    a telic verb repeated over a stretch of time
   telicize : (atelic -> Prop) -> (telic -> Prop)    an atelic verb given an endpoint
 Use an operator only when the types require it. 
